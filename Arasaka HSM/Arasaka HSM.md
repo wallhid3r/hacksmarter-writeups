@@ -85,8 +85,8 @@ faraday:hacksmarter123
 I exported zip for bloodhound to analyze AD by ldap
 
 ```bash
- ┌──(kli㉿wallhid3r)-[~/hsm/martini]
-└─$ nxc ldap <DC-IP> -u 'mprice' -p '*martini*' --bloodhound -c All --dns-server <DC-IP>
+ ┌──(kli㉿wallhid3r)-[~/hsm/arasaka]
+└─$ nxc ldap <DC-IP> -u 'faraday' -p 'hacksmarter123' --bloodhound -c All --dns-server <DC-IP>
 ```
 
 
