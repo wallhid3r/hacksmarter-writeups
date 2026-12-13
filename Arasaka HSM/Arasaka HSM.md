@@ -150,7 +150,7 @@ Active Directory account.
 
 ## Lateral Movement
 GenericAll is the most permissive ACE in Active Directory
-![genericall](genericall.png)
+![genericall](images/genericall.png)
 
 so I could change the password for Yorinobu user.
 
@@ -176,7 +176,7 @@ Membership in the Remote Desktop Users group
 allowed me to establish an RDP session on the
 target system.I also connected via RDP using Remmina to explore the desktop and user profile, but found nothing useful.
 
-![memberofrdp](image-1.png)
+![memberofrdp](images/image-1.png)
 
 After gaining a WinRM shell as Yorinobu, I checked the user's privileges using whoami /priv and explored the filesystem. I also connected via RDP but found nothing useful. I returned to BloodHound and checked Yorinobu's Outbound Object Control, which revealed the next attack path.
 
@@ -203,7 +203,7 @@ GenericWrite allows us to modify user attributes, including the servicePrincipal
 
 I then returned to BloodHound and examined Yorinobu's Outbound Object Control, which revealed the next step in the attack path.
 
-![genericwrite](genericwrite.png)
+![genericwrite](images/genericwrite.png)
 
 ```bash
 ┌──(kli㉿wallhid3r)-[~/hsm/arasaka/targetedKerberoast]
@@ -225,7 +225,7 @@ SMB         <DC-IP>     445    DC01             [+] hacksmarter.local\soulkiller
 
 
 BloodHound shows that soulkiller.svc has Enroll permissions on the AI_TAKEOVER certificate template. The PublishedTo relationship confirms that the template is published on hacksmarter-DC01-CA and is available for certificate enrollment.
-![enroll](image-2.png)
+![enroll](images/image-2.png)
 
 
 
@@ -250,7 +250,7 @@ These settings introduce a risk of certificate-based identity impersonation with
 
 
 I used the All Admins Cypher query in BloodHound to identify administrative accounts within the domain.
-![alt text](image-3.png)
+![alt text](images/image-3.png)
 
 ```bash
 certipy account -u 'Soulkiller.svc' -p '[REDACTED]' -dc-ip <DC-IP> -user 'the_emperor' read
