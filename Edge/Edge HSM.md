@@ -236,3 +236,20 @@ Mode                 LastWriteTime         Length Name
 *Evil-WinRM* PS C:\Users\Administrator\Desktop> 
 
 ```
+
+
+### Remediation
+
+Disable the built-in Microsoft Edge password manager
+through Group Policy (PasswordManagerEnabled).
+
+Remove previously stored credentials from browser
+profiles and rotate all potentially compromised passwords.
+
+Implement an enterprise-grade password manager and
+enforce multi-factor authentication (MFA), preferably
+using phishing-resistant authentication methods.
+
+Implement endpoint protection and monitoring to detect
+unauthorized access to browser credential stores and
+process memory.
