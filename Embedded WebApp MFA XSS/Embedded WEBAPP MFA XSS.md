@@ -1,7 +1,7 @@
 # Embedded
 
 Created by: Wallhid3r
-Project: Hacksmarter (https://app.notion.com/p/Hacksmarter-4371c3212a0e80a7afc7db4da1483a8a?pvs=21)
+Project: Hacksmarter
 
 # Reconnaissance
 
